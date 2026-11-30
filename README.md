@@ -14,6 +14,7 @@ credenziale, host o percorso interno.
 | `sterling-mappe` | Scrivere/correggere mappe Sterling (`.mxl`/`.map`/`.txo`) su Windows con Map Editor locale: conversione, controlli (`controlla_mxl.py`), compilazione, regole estese |
 | `sterling-edi-ops` | Ombrello operativo: triage log-archive, tuning code BusinessProcess, mappe MXL, estensioni web WAR su Sterling |
 | `sterling-map-compile` | Compilazione headless di mappe (`.mxl`/`.map` → `.txo`) con `mapper.exe -c` sotto **Wine/Linux**, senza GUI — gemello via-Wine di `sterling-mappe` |
+| `edifact-envelope-split` | Spezzare un envelope EDIFACT (UNB...UNZ) in un file per messaggio UNH...UNT, con tool Python stdlib incluso (`scripts/edifact_split.py`): delimitatori UNA, release char, terminatori in output multilinea/inline |
 
 ## Installazione
 
@@ -23,14 +24,14 @@ funziona su Hermes Agent e su Claude / Claude Code.
 **Claude Code** — personali (tutti i progetti):
 
 ```bash
-cp -r sterling-bp sterling-mappe sterling-edi-ops sterling-map-compile ~/.claude/skills/
+cp -r sterling-bp sterling-mappe sterling-edi-ops sterling-map-compile edifact-envelope-split ~/.claude/skills/
 ```
 
 **Claude Code** — solo questo progetto (versionate nel repo del progetto):
 
 ```bash
 mkdir -p .claude/skills
-cp -r sterling-bp sterling-mappe sterling-edi-ops sterling-map-compile .claude/skills/
+cp -r sterling-bp sterling-mappe sterling-edi-ops sterling-map-compile edifact-envelope-split .claude/skills/
 ```
 
 **Claude (app claude.ai)** — Settings → Capabilities → Skills: zippare ogni cartella
@@ -39,7 +40,7 @@ cp -r sterling-bp sterling-mappe sterling-edi-ops sterling-map-compile .claude/s
 **Hermes Agent**:
 
 ```bash
-cp -r sterling-bp sterling-mappe sterling-edi-ops sterling-map-compile ~/.hermes/skills/
+cp -r sterling-bp sterling-mappe sterling-edi-ops sterling-map-compile edifact-envelope-split ~/.hermes/skills/
 ```
 
 ## Riferimenti esterni usati
